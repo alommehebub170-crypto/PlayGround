@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <meta name="theme-color" content="#182d25" />
+  <title>Valley of Bellflowers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game" aria-label="Valley of Bellflowers 3D game">
+    <canvas id="world"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">✿</div><div><strong>VALLEY OF BELLFLOWERS</strong><span>THE COUNTRYSIDE IS YOURS</span></div></div>
+      <div class="weather"><span class="sun-icon">☀</span><div><b>Late summer</b><small>18° · Clear skies</small></div></div>
+    </header>
+    <section class="hud" id="hud" aria-live="polite">
+      <div class="quest-card"><div class="quest-eyebrow"><span class="quest-dot"></span> TODAY'S ERRAND</div><h2 id="quest-title">A little help for the mill</h2><p id="quest-text">Find Elin by the village square.</p><div class="quest-progress"><span id="quest-fill"></span></div><div class="quest-count" id="quest-count">0 / 3 steps</div></div>
+      <div class="map-card"><canvas id="minimap" width="156" height="156"></canvas><span>NORTH MEADOW</span></div>
+    </section>
+    <div class="location-pill" id="location"><span class="location-pin">⌖</span> VILLAGE SQUARE</div>
+    <div class="interaction" id="interaction"><span class="keycap">E</span><span id="interaction-label">Talk to Elin</span></div>
+    <div class="toast" id="toast"></div>
+    <footer class="bottom-hud" id="bottom-hud"><div class="controls"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <i>Move</i></span><span><kbd>SHIFT</kbd> <i>Sprint</i></span><span><kbd>E</kbd> <i>Interact</i></span></div><div class="speed" id="speed"></div></footer>
+    <section class="welcome" id="welcome">
+      <div class="welcome-backdrop"></div>
+      <div class="welcome-content">
+        <div class="overline"><span></span> A SLOW-LIVING ADVENTURE <span></span></div>
+        <h1>Somewhere<br><em>beautiful</em> awaits.</h1>
+        <p>A winding river. A village that knows your name.<br>And a whole summer day to make your own.</p>
+        <button id="play"><span>Step into the valley</span><b>↗</b></button>
+        <div class="welcome-note"><span>✦</span> BEST EXPERIENCED WITH SOUND ON</div>
+      </div>
+      <div class="welcome-caption"><span>46° 32' N</span><span>•</span><span>THE FRENCH ALPS, 1912</span></div>
+    </section>
+    <div class="pause-chip" id="pause-chip">PAUSED <span>Press ESC to return</span></div>
+    <div id="error" class="error"></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
